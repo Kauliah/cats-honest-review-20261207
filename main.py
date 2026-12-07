@@ -15,6 +15,10 @@ LINE = (
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 120:
+        raise ValueError("review line must be 1-120 characters")
+    if "\n" in LINE or "\r" in LINE:
+        raise ValueError("review line must be a single line")
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="\n") as f:
